@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Roadmap | Geografika</title>
+    <meta name="description" content="Plan técnico y soluciones agénticas B2B para la transformación figital.">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/roadmap.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Ambient mesh gradient -->
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="brand">
+            <a href="index.html">← GEO<span>GRAFIKA</span> <span class="badge" style="background:var(--text-muted)">PLAN</span></a>
+        </div>
+        <div class="actions tech-font header-tagline">
+            ESTRATEGIA 2026: TRANSFORMACIÓN AGÉNTICA E INTELIGENCIA TERRITORIAL
+        </div>
+    </header>
+
+    <main class="roadmap-layout">
+
+        <!-- Left: Radar Chart & B2B -->
+        <section class="glass-panel radar-section" data-animate="fadeUp">
+            <div class="section-header">
+                <h2 class="craft-font">Madurez Tecnológica</h2>
+                <span class="badge--outline badge">DIAGNÓSTICO</span>
+            </div>
+            <p class="tech-font section-desc">
+                Diagnóstico stack actual vs. arquitectura P-M-A-V Objetivo 2026.
+            </p>
+            <div class="chart-container">
+                <canvas id="stackRadar"></canvas>
+            </div>
+
+            <h3 class="tech-font b2b-title" data-animate="fadeUp">Modelos de Negocio B2B</h3>
+            <ul class="business-list">
+                <li data-animate="fadeUp">
+                    <div class="b2b-icon">⛏️</div>
+                    <div>
+                        <strong>Minería</strong>
+                        <span>Gemelos figitales IoT para seguridad de taludes.</span>
+                    </div>
+                </li>
+                <li data-animate="fadeUp">
+                    <div class="b2b-icon">💧</div>
+                    <div>
+                        <strong>DGA/MOP</strong>
+                        <span>Simulador de recursos hídricos sobre relieve.</span>
+                    </div>
+                </li>
+                <li data-animate="fadeUp">
+                    <div class="b2b-icon">🏔️</div>
+                    <div>
+                        <strong>Turismo</strong>
+                        <span>Kioskos AR para Parques y Reservas CONAF.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Center: Timeline Roadmap -->
+        <section class="glass-panel timeline-section" data-animate="fadeUp">
+            <h2 class="craft-font" style="font-size: 1.8rem; margin-bottom: 2rem;">Hoja de Ruta de Implementación</h2>
+
+            <!-- Timeline connector -->
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <!-- Phase 1 -->
+                <div class="phase-card" data-animate="fadeUp">
+                    <div class="phase-header">
+                        <div class="phase-marker">
+                            <span class="phase-q">Q1</span>
+                        </div>
+                        <h3 class="tech-font">1. Industrialización del Diseño</h3>
+                        <span class="status-tag done">EN PROGRESO</span>
+                    </div>
+                    <div class="phase-body tech-font">
+                        <p>Automatización de pipeline DEM a G-Code utilizando agentes Antigravity.</p>
+                        <div class="phase-progress">
+                            <div class="phase-progress-track">
+                                <div class="phase-progress-bar" style="--progress: 66%;"></div>
+                            </div>
+                            <span class="phase-progress-pct">66%</span>
+                        </div>
+                        <div class="subtasks">
+                            <label><input type="checkbox" checked disabled> Ingesta API IDE Chile</label>
+                            <label><input type="checkbox" checked disabled> Algoritmo cálculo Factor K</label>
+                            <label><input type="checkbox"> Generador automático G-Code PlanetCNC</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-card" data-animate="fadeUp">
+                    <div class="phase-header">
+                        <div class="phase-marker">
+                            <span class="phase-q">Q2</span>
+                        </div>
+                        <h3 class="tech-font">2. Ecosistema Figital (AR + NFC)</h3>
+                        <span class="status-tag pending">PLANIFICADO</span>
+                    </div>
+                    <div class="phase-body tech-font">
+                        <p>Desarrollo web app con WebXR y lector NFC embebido en madera.</p>
+                        <div class="phase-progress">
+                            <div class="phase-progress-track">
+                                <div class="phase-progress-bar" style="--progress: 15%;"></div>
+                            </div>
+                            <span class="phase-progress-pct">15%</span>
+                        </div>
+                        <div class="subtasks">
+                            <label><input type="checkbox"> Piloto NFC en maqueta 40x60cm</label>
+                            <label><input type="checkbox"> Visor Three.js con materiales PBR</label>
+                            <label><input type="checkbox"> Calibración de overlay AR en iOS/Android</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-card" data-animate="fadeUp">
+                    <div class="phase-header">
+                        <div class="phase-marker">
+                            <span class="phase-q">Q3</span>
+                        </div>
+                        <h3 class="tech-font">3. Analítica Avanzada & PostGIS</h3>
+                        <span class="status-tag block">BLOQUEADO</span>
+                    </div>
+                    <div class="phase-body tech-font">
+                        <p>Migración a infraestructura espacial cloud. Análisis de cuencas en tiempo real.</p>
+                        <div class="phase-progress">
+                            <div class="phase-progress-track">
+                                <div class="phase-progress-bar" style="--progress: 0%;"></div>
+                            </div>
+                            <span class="phase-progress-pct">0%</span>
+                        </div>
+                        <div class="subtasks">
+                            <label><input type="checkbox"> Setup PostgreSQL + PostGIS</label>
+                            <label><input type="checkbox"> Pipeline GeoParquet para BigQuery</label>
+                            <label><input type="checkbox"> Orquestación Agente ReAct (GeoIA)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width: Agent Solutions Grid -->
+        <section class="agents-section" data-animate="fadeUp">
+            <h2 class="craft-font agents-title">5 Nuevas <span>Soluciones Agénticas</span> Geografika</h2>
+
+            <div class="agents-grid">
+                <div class="agent-card" data-animate="scaleIn">
+                    <div class="agent-icon-wrap">
+                        <div class="agent-icon">A01</div>
+                    </div>
+                    <h4 class="tech-font">GeoQuote Agent</h4>
+                    <p>Cotizador autónomo Shopify. Calcula complejidad topográfica y tiempos CNC al instante desde un BBOX dado por el cliente.</p>
+                    <div class="agent-tag">Cotización</div>
+                </div>
+
+                <div class="agent-card" data-animate="scaleIn">
+                    <div class="agent-icon-wrap">
+                        <div class="agent-icon">A02</div>
+                    </div>
+                    <h4 class="tech-font">CNC Pipeline</h4>
+                    <p>Agente que convierte descargas DEM gubernamentales en mallas de alta resolución y trayectorias toolpath listas para tallado.</p>
+                    <div class="agent-tag">Manufactura</div>
+                </div>
+
+                <div class="agent-card" data-animate="scaleIn">
+                    <div class="agent-icon-wrap">
+                        <div class="agent-icon">A03</div>
+                    </div>
+                    <h4 class="tech-font">HydroSim</h4>
+                    <p>Simulador hídrico para MOP. Analiza cuencas y proyecta mediante AR escenarios de inundación sobre el relieve físico.</p>
+                    <div class="agent-tag">Hidrología</div>
+                </div>
+
+                <div class="agent-card" data-animate="scaleIn">
+                    <div class="agent-icon-wrap">
+                        <div class="agent-icon">A04</div>
+                    </div>
+                    <h4 class="tech-font">MineMapper</h4>
+                    <p>Capa de observabilidad para gemelos mineros. Ingesta datos IoT (deformación de taludes) y los asigna espacialmente al modelo.</p>
+                    <div class="agent-tag">Minería</div>
+                </div>
+
+                <div class="agent-card" data-animate="scaleIn">
+                    <div class="agent-icon-wrap">
+                        <div class="agent-icon">A05</div>
+                    </div>
+                    <h4 class="tech-font">TurismAR</h4>
+                    <p>Guía de Parques CONAF. App multilenguaje que detecta en qué sector del parque está el usuario mirando y superpone información.</p>
+                    <div class="agent-tag">Turismo</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/ventana/roadmap_ui.js"></script>
+</body>
+</html>

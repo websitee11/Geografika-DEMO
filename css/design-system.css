@@ -1,0 +1,463 @@
+/* ============================================================
+   GEOGRAFIKA — Design System v2.0
+   Premium Figital Intelligence Platform
+   ============================================================ */
+
+/* --- Animated Gradient Border Support --- */
+@property --border-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+:root {
+    /* ── Brand Colors ── */
+    --bg-black: #060608;
+    --bg-deep: #0a0a0f;
+    --surface-dark: #101018;
+    --surface-glass: rgba(16, 16, 28, 0.65);
+    --surface-elevated: rgba(20, 20, 35, 0.8);
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-glow: rgba(0, 212, 200, 0.15);
+
+    /* ── Accent Palette ── */
+    --accent-teal: #00D4C8;
+    --accent-teal-bright: #00FFF0;
+    --accent-teal-glow: rgba(0, 212, 200, 0.4);
+    --accent-teal-dim: rgba(0, 212, 200, 0.08);
+    --accent-cyan: #00B4D8;
+    --accent-emerald: #10B981;
+    --accent-amber: #F59E0B;
+    --accent-rose: #F43F5E;
+    --accent-violet: #8B5CF6;
+
+    /* ── Gradient Presets ── */
+    --grad-teal: linear-gradient(135deg, #00D4C8 0%, #00B4D8 100%);
+    --grad-dark: linear-gradient(180deg, rgba(6, 6, 8, 0) 0%, #060608 100%);
+    --grad-glow: radial-gradient(ellipse at center, rgba(0, 212, 200, 0.15) 0%, transparent 70%);
+    --grad-mesh: radial-gradient(at 20% 80%, rgba(0, 212, 200, 0.08) 0%, transparent 50%),
+                 radial-gradient(at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                 radial-gradient(at 50% 50%, rgba(0, 180, 216, 0.04) 0%, transparent 60%);
+
+    /* ── Text ── */
+    --text-white: #F0F0F5;
+    --text-gray: #9CA3AF;
+    --text-muted: #6B7280;
+    --text-dim: #4B5563;
+
+    /* ── Typography ── */
+    --font-tech: 'Space Grotesk', system-ui, sans-serif;
+    --font-craft: 'DM Serif Display', serif;
+
+    /* ── Layout ── */
+    --sidebar-width: 380px;
+    --header-height: 70px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* ── Animation Tokens ── */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --duration-fast: 0.2s;
+    --duration-normal: 0.4s;
+    --duration-slow: 0.8s;
+    --duration-slower: 1.2s;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg-black);
+    color: var(--text-white);
+    font-family: var(--font-tech);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 200, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 200, 0.4); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 { margin: 0; font-weight: normal; }
+.tech-font { font-family: var(--font-tech); }
+.craft-font { font-family: var(--font-craft); }
+
+/* ── Selection ── */
+::selection { background: rgba(0, 212, 200, 0.3); color: white; }
+
+/* ============================================================
+   GLASSMORPHISM v2 — Animated Gradient Borders
+   ============================================================ */
+.glass-panel {
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+.glass-panel--glow {
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    position: relative;
+    background-clip: padding-box;
+}
+
+.glass-panel--glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--border-angle),
+        transparent 40%,
+        var(--accent-teal) 50%,
+        transparent 60%
+    );
+    z-index: -1;
+    animation: rotateBorder 4s linear infinite;
+    opacity: 0.5;
+}
+
+.glass-panel--glow::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: var(--surface-dark);
+    z-index: -1;
+}
+
+@keyframes rotateBorder {
+    to { --border-angle: 360deg; }
+}
+
+/* ============================================================
+   BUTTONS v2 — Ripple & Glow
+   ============================================================ */
+.btn-primary {
+    background: var(--accent-teal-dim);
+    border: 1px solid rgba(0, 212, 200, 0.3);
+    color: var(--accent-teal);
+    padding: 0.7rem 1.4rem;
+    font-family: var(--font-tech);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--grad-teal);
+    opacity: 0;
+    transition: opacity var(--duration-normal);
+}
+
+.btn-primary:hover {
+    border-color: var(--accent-teal);
+    color: var(--bg-black);
+    box-shadow: 0 0 30px var(--accent-teal-glow), 0 0 60px rgba(0, 212, 200, 0.15);
+    transform: translateY(-1px);
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-primary span,
+.btn-primary {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ── Ghost Button ── */
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-gray);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-tech);
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    letter-spacing: 1px;
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+    background: var(--accent-teal-dim);
+}
+
+/* ============================================================
+   TOGGLE SWITCH — Custom Animated
+   ============================================================ */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    transition: color var(--duration-fast);
+    user-select: none;
+}
+
+.toggle-switch:hover { color: var(--text-white); }
+
+.toggle-switch input { display: none; }
+
+.toggle-switch .track {
+    width: 36px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    position: relative;
+    transition: background var(--duration-normal);
+    flex-shrink: 0;
+}
+
+.toggle-switch .track::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: var(--text-gray);
+    border-radius: 50%;
+    transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.toggle-switch input:checked + .track {
+    background: rgba(0, 212, 200, 0.3);
+}
+
+.toggle-switch input:checked + .track::after {
+    left: 18px;
+    background: var(--accent-teal);
+    box-shadow: 0 0 8px var(--accent-teal-glow);
+}
+
+/* ============================================================
+   STATUS INDICATORS
+   ============================================================ */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-teal);
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+}
+
+.status-dot::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--accent-teal);
+    border-radius: 50%;
+    animation: statusPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    opacity: 0;
+}
+
+@keyframes statusPing {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* ============================================================
+   BADGE COMPONENT
+   ============================================================ */
+.badge {
+    background: var(--accent-teal);
+    color: var(--bg-black);
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    vertical-align: super;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.badge--outline {
+    background: transparent;
+    border: 1px solid var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+/* ============================================================
+   ANIMATION LIBRARY
+   ============================================================ */
+
+/* ── Entrance Animations ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* ── Continuous Animations ── */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 5px var(--accent-teal-glow); }
+    50% { box-shadow: 0 0 25px var(--accent-teal-glow), 0 0 50px rgba(0, 212, 200, 0.1); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes scanLine {
+    0% { top: -2px; }
+    100% { top: 100%; }
+}
+
+@keyframes drawLine {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ── Stagger Delay Classes ── */
+.anim-stagger-1 { animation-delay: 0.1s; }
+.anim-stagger-2 { animation-delay: 0.2s; }
+.anim-stagger-3 { animation-delay: 0.3s; }
+.anim-stagger-4 { animation-delay: 0.4s; }
+.anim-stagger-5 { animation-delay: 0.5s; }
+.anim-stagger-6 { animation-delay: 0.6s; }
+.anim-stagger-7 { animation-delay: 0.7s; }
+.anim-stagger-8 { animation-delay: 0.8s; }
+
+/* ── Scroll-Triggered Animation Base ── */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all var(--duration-slow) var(--ease-out-expo);
+}
+
+[data-animate].visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-animate="fadeInLeft"] { transform: translateX(-40px); }
+[data-animate="fadeInLeft"].visible { transform: translateX(0); }
+
+[data-animate="fadeInRight"] { transform: translateX(40px); }
+[data-animate="fadeInRight"].visible { transform: translateX(0); }
+
+[data-animate="scaleIn"] { transform: scale(0.85); }
+[data-animate="scaleIn"].visible { transform: scale(1); }
+
+/* ── Hover Micro-interactions ── */
+.hover-lift {
+    transition: transform var(--duration-normal) var(--ease-out-expo),
+                box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+.hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hover-glow {
+    transition: border-color var(--duration-normal), box-shadow var(--duration-normal);
+}
+.hover-glow:hover {
+    border-color: rgba(0, 212, 200, 0.4);
+    box-shadow: 0 0 30px rgba(0, 212, 200, 0.1);
+}
+
+/* ── Shimmer Loading ── */
+.shimmer-bg {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 212, 200, 0.05) 50%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ── Responsive Typography ── */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 100%;
+        --header-height: 60px;
+    }
+}

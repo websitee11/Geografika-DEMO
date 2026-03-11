@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geografika | Figital Intelligence Platform</title>
+    <meta name="description" content="Transformando maquetas geográficas físicas en ecosistemas de datos inteligentes mediante Análisis Agéntico y Rendering 3D Web.">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <style>
+        /* ── Page-Specific Styles ── */
+        body { cursor: none; }
+
+        /* Custom Cursor */
+        .cursor-glow {
+            position: fixed;
+            width: 20px; height: 20px;
+            border: 2px solid var(--accent-teal);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s var(--ease-out-expo), width 0.3s, height 0.3s, border-color 0.3s;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-trail {
+            position: fixed;
+            width: 6px; height: 6px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.08s linear;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-glow.hovering {
+            width: 50px; height: 50px;
+            border-color: var(--accent-teal-bright);
+            background: rgba(0, 212, 200, 0.05);
+        }
+
+        /* Particle Canvas */
+        #geo-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+        }
+
+        /* Ambient Mesh Gradient */
+        .ambient-mesh {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--grad-mesh);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Logo */
+        .logo-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            z-index: 50;
+            opacity: 0;
+            animation: fadeDown var(--duration-slow) var(--ease-out-expo) 0.2s forwards;
+        }
+        .logo {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            letter-spacing: 5px;
+            font-size: 1.1rem;
+            color: var(--text-white);
+        }
+        .logo span { color: var(--accent-teal); }
+        .version-tag {
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        /* Topo Lines Decoration */
+        .topo-decoration {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            opacity: 0.04;
+            z-index: -1;
+        }
+        .topo-decoration circle {
+            fill: none;
+            stroke: var(--accent-teal);
+            stroke-width: 1;
+        }
+
+        h1 {
+            font-family: var(--font-craft);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 0.3s forwards;
+            line-height: 1.1;
+        }
+        h1 span {
+            background: var(--grad-teal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            max-width: 580px;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 0.5s forwards;
+        }
+
+        .tech-tagline {
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            color: var(--accent-teal);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 3.5rem;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 0.65s forwards;
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 0.7s forwards;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-family: var(--font-tech);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            line-height: 1;
+        }
+        .stat-value::after {
+            content: attr(data-suffix);
+            font-size: 1rem;
+            color: var(--accent-teal-bright);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        /* Portal Grid */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            width: 100%;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 0.85s forwards;
+        }
+
+        .portal-card {
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem 2rem;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-out-expo);
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--grad-teal);
+            transform: scaleX(0);
+            transition: transform var(--duration-normal) var(--ease-out-expo);
+            transform-origin: left;
+        }
+
+        .portal-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 212, 200, 0.08) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--duration-normal);
+            pointer-events: none;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 200, 0.25);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 200, 0.08);
+        }
+        .portal-card:hover::before { transform: scaleX(1); }
+        .portal-card:hover::after { opacity: 1; }
+
+        .card-icon {
+            width: 56px; height: 56px;
+            background: var(--accent-teal-dim);
+            border: 1px solid rgba(0, 212, 200, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            transition: all var(--duration-normal) var(--ease-out-expo);
+        }
+        .portal-card:hover .card-icon {
+            background: rgba(0, 212, 200, 0.15);
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 20px var(--accent-teal-glow);
+            transform: scale(1.1);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            font-family: var(--font-tech);
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .portal-card h3 {
+            font-family: var(--font-tech);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            transition: color var(--duration-fast);
+        }
+        .portal-card:hover h3 { color: var(--accent-teal-bright); }
+
+        .portal-card p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .card-arrow {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all var(--duration-normal);
+        }
+        .card-arrow span {
+            display: inline-block;
+            transition: transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .portal-card:hover .card-arrow {
+            color: var(--accent-teal);
+        }
+        .portal-card:hover .card-arrow span {
+            transform: translateX(6px);
+        }
+
+        /* Footer */
+        .footer-note {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeUp var(--duration-slow) var(--ease-out-expo) 1.2s forwards;
+        }
+
+        @media (max-width: 768px) {
+            .portal-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .stats-strip { flex-direction: column; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="geo-particles"></canvas>
+    <div class="ambient-mesh"></div>
+
+    <!-- Logo Bar -->
+    <nav class="logo-bar">
+        <div class="logo">GEO<span>GRAFIKA</span></div>
+        <div class="version-tag">PLATFORM v2.0 — 2026</div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <!-- Topographic decoration SVG -->
+        <svg class="topo-decoration" viewBox="0 0 600 600">
+            <circle cx="300" cy="300" r="80" />
+            <circle cx="300" cy="300" r="120" />
+            <circle cx="300" cy="300" r="160" />
+            <circle cx="300" cy="300" r="200" />
+            <circle cx="300" cy="300" r="240" />
+            <circle cx="300" cy="300" r="280" />
+        </svg>
+
+        <h1>Figital <span>Intelligence</span></h1>
+        <p class="subtitle">Transformando las maquetas geográficas físicas en ecosistemas de datos inteligentes mediante Análisis Agéntico y Rendering 3D Web.</p>
+        <div class="tech-tagline">Observe → Reason → Act → Visualize</div>
+
+        <!-- Stats Counter -->
+        <div class="stats-strip">
+            <div class="stat-item">
+                <div class="stat-value" data-target="47" data-suffix="+">0</div>
+                <div class="stat-label">Maquetas CNC</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" data-target="3" data-suffix="">0</div>
+                <div class="stat-label">Verticales B2B</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" data-target="12" data-suffix="K">0</div>
+                <div class="stat-label">Horas Fresado</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" data-target="275" data-suffix="%">0</div>
+                <div class="stat-label">ROI Figital</div>
+            </div>
+        </div>
+
+        <!-- Portal Cards -->
+        <div class="portal-grid">
+            <a href="dashboard.html" class="portal-card" id="card1">
+                <span class="card-number">01</span>
+                <div class="card-icon">📊</div>
+                <h3>GeoSpatial Dashboard</h3>
+                <p>Capa de inteligencia analítica para el MOP y Minería. Visualización topográfica interactiva, análisis DGA y agente GeoIA integrado.</p>
+                <div class="card-arrow">Explorar <span>→</span></div>
+            </a>
+
+            <a href="figital.html" class="portal-card" id="card2">
+                <span class="card-number">02</span>
+                <div class="card-icon">🌐</div>
+                <h3>Phygital AR Prototype</h3>
+                <p>Simulador táctil con tecnología NFC y Realidad Aumentada (AR) proyectada sobre la materialidad CNC de madera.</p>
+                <div class="card-arrow">Explorar <span>→</span></div>
+            </a>
+
+            <a href="roadmap.html" class="portal-card" id="card3">
+                <span class="card-number">03</span>
+                <div class="card-icon">🚀</div>
+                <h3>Agentic Roadmap</h3>
+                <p>Plan técnico y nuevas soluciones agénticas B2B. Gantt de implementación, madurez digital y calculadora de ROI Figital.</p>
+                <div class="card-arrow">Explorar <span>→</span></div>
+            </a>
+        </div>
+    </section>
+
+    <div class="footer-note">Inteligencia Territorial Figital — Chile 2026</div>
+
+    <script>
+        // ═══════════════════════════════════════════
+        //  PARTICLE SYSTEM — Topographic Geo Particles
+        // ═══════════════════════════════════════════
+        const canvas = document.getElementById('geo-particles');
+        const ctx = canvas.getContext('2d');
+        let W, H, particles = [], mouse = { x: -1000, y: -1000 };
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * W;
+                this.y = Math.random() * H;
+                this.size = Math.random() * 1.5 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.hue = 170 + Math.random() * 20; // teal range
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Mouse repulsion
+                const dx = this.x - mouse.x;
+                const dy = this.y - mouse.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    const force = (120 - dist) / 120;
+                    this.x += (dx / dist) * force * 2;
+                    this.y += (dy / dist) * force * 2;
+                }
+
+                if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 80%, 60%, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        const numParticles = Math.min(Math.floor((W * H) / 8000), 200);
+        for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 212, 200, ${0.06 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawConnections();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ═══════════════════════════════════════════
+        //  CUSTOM CURSOR
+        // ═══════════════════════════════════════════
+        const cursorGlow = document.getElementById('cursorGlow');
+        const cursorTrail = document.getElementById('cursorTrail');
+
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+            cursorTrail.style.left = e.clientX + 'px';
+            cursorTrail.style.top = e.clientY + 'px';
+        });
+
+        // Grow cursor on interactive elements
+        document.querySelectorAll('a, button, .portal-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorGlow.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursorGlow.classList.remove('hovering'));
+        });
+
+        // ═══════════════════════════════════════════
+        //  PORTAL CARDS — Mouse-tracking glow
+        // ═══════════════════════════════════════════
+        document.querySelectorAll('.portal-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', x + '%');
+                card.style.setProperty('--mouse-y', y + '%');
+            });
+        });
+
+        // ═══════════════════════════════════════════
+        //  STATS COUNTER ANIMATION
+        // ═══════════════════════════════════════════
+        function animateCounters() {
+            document.querySelectorAll('.stat-value').forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                const duration = 2000;
+                const start = performance.now();
+                const easeOutExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+                function step(now) {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const current = Math.round(easeOutExpo(progress) * target);
+                    el.textContent = current;
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+        // Trigger after entrance animations
+        setTimeout(animateCounters, 800);
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+/* ============================================================
+   ROADMAP.CSS v2.0 — Interactive Agentic Timeline
+   ============================================================ */
+
+body {
+    background: var(--bg-black);
+    min-height: 100vh;
+}
+
+.ambient-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--grad-mesh);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Header ── */
+.topbar {
+    position: sticky;
+    top: 0;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    background: rgba(6, 6, 8, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 100;
+    animation: fadeDown var(--duration-slow) var(--ease-out-expo);
+}
+
+.topbar .brand a {
+    color: white;
+    text-decoration: none;
+    font-family: var(--font-tech);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 1rem;
+    transition: color var(--duration-fast);
+}
+.topbar .brand a:hover { color: var(--accent-teal); }
+.topbar .brand span { color: var(--accent-teal); }
+
+.header-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+
+/* ── Layout ── */
+.roadmap-layout {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Radar Section ── */
+.radar-section {
+    padding: 2rem;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.section-header h2 {
+    color: var(--accent-teal);
+    font-size: 1.5rem;
+}
+
+.section-desc {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+/* B2B List */
+.b2b-title {
+    margin-bottom: 1rem;
+    color: var(--text-white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.business-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.business-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+.business-list li:hover { transform: translateX(4px); }
+.business-list li:last-child { border-bottom: none; }
+
+.b2b-icon {
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-sm);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.business-list strong {
+    color: var(--text-white);
+    font-family: var(--font-tech);
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+.business-list span {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    line-height: 1.4;
+}
+
+/* ── Timeline Section ── */
+.timeline-section {
+    padding: 2rem;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* Connecting line */
+.timeline-line {
+    position: absolute;
+    left: 26px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        var(--accent-teal) 0%,
+        rgba(0, 212, 200, 0.3) 40%,
+        var(--border-subtle) 100%
+    );
+    z-index: 0;
+    transform-origin: top;
+    animation: drawLineVertical 1.5s var(--ease-out-expo) forwards;
+}
+
+@keyframes drawLineVertical {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+/* Phase Cards */
+.phase-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+}
+.phase-card:hover {
+    border-color: rgba(0, 212, 200, 0.2);
+    transform: translateX(4px);
+    box-shadow: -4px 0 20px rgba(0, 212, 200, 0.05);
+}
+
+.phase-header {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.phase-marker {
+    width: 52px; height: 52px;
+    background: var(--surface-dark);
+    border: 2px solid var(--border-subtle);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--duration-normal);
+}
+
+.phase-card:hover .phase-marker {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 12px var(--accent-teal-glow);
+}
+
+.phase-q {
+    font-family: var(--font-tech);
+    color: var(--accent-teal);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.phase-header h3 {
+    flex: 1;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.status-tag {
+    font-family: var(--font-tech);
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.status-tag.done { background: rgba(0, 212, 200, 0.15); color: var(--accent-teal); border: 1px solid rgba(0, 212, 200, 0.3); }
+.status-tag.pending { background: rgba(255, 255, 255, 0.05); color: var(--text-gray); border: 1px solid rgba(255, 255, 255, 0.1); }
+.status-tag.block { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3); }
+
+.phase-body {
+    padding: 1.5rem;
+}
+
+.phase-body p {
+    color: var(--text-gray);
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Phase Progress Bars */
+.phase-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+}
+
+.phase-progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.phase-progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--grad-teal);
+    border-radius: 10px;
+    transition: width 1.5s var(--ease-out-expo);
+}
+
+.phase-progress-bar.animate {
+    width: var(--progress);
+}
+
+.phase-progress-pct {
+    font-family: var(--font-tech);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    min-width: 30px;
+    text-align: right;
+}
+
+.subtasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+}
+
+.subtasks label {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    transition: color var(--duration-fast);
+    cursor: pointer;
+}
+.subtasks label:hover { color: var(--text-white); }
+.subtasks input {
+    margin-right: 8px;
+    accent-color: var(--accent-teal);
+    width: 14px; height: 14px;
+}
+
+/* ── Agents Section ── */
+.agents-section {
+    grid-column: span 3;
+    padding-top: 2rem;
+}
+
+.agents-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.agents-title span {
+    background: var(--grad-teal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem;
+}
+
+.agent-card {
+    background: linear-gradient(160deg, rgba(16, 16, 28, 1) 0%, rgba(6, 6, 8, 1) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.agent-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad-teal);
+    transform: scaleX(0);
+    transition: transform var(--duration-normal) var(--ease-out-expo);
+    transform-origin: left;
+}
+
+.agent-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 200, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 200, 0.06);
+}
+.agent-card:hover::before { transform: scaleX(1); }
+
+.agent-icon-wrap {
+    margin-bottom: 1.2rem;
+}
+
+.agent-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto;
+    background: var(--accent-teal-dim);
+    color: var(--accent-teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-tech);
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid rgba(0, 212, 200, 0.2);
+    transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.agent-card:hover .agent-icon {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px var(--accent-teal-glow);
+    border-color: var(--accent-teal);
+}
+
+.agent-card h4 {
+    margin-bottom: 0.8rem;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.agent-card p {
+    font-family: var(--font-tech);
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+    margin: 0 0 1rem;
+}
+
+.agent-tag {
+    font-family: var(--font-tech);
+    font-size: 0.6rem;
+    color: var(--accent-teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--accent-teal-dim);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .roadmap-layout {
+        grid-template-columns: 1fr;
+    }
+    .radar-section {
+        position: static;
+    }
+    .agents-section { grid-column: span 1; }
+    .agents-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .topbar { padding: 0 1rem; }
+    .header-tagline { display: none; }
+    .roadmap-layout { padding: 1rem; }
+    .agents-grid { grid-template-columns: 1fr 1fr; }
+}

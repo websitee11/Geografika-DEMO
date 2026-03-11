@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phygital AR Prototype | Geografika</title>
+    <meta name="description" content="Simulador táctil con tecnología NFC y Realidad Aumentada sobre maqueta CNC.">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/figital.css">
+</head>
+<body>
+
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- AR Mode Overlay -->
+    <div id="ar-overlay" class="ar-tint">
+        <div class="scan-line"></div>
+    </div>
+
+    <!-- UI Layer -->
+    <div class="ui-layer">
+
+        <!-- Header -->
+        <header class="figital-header glass-panel">
+            <a href="index.html" class="btn-back tech-font">← Volver</a>
+            <div class="header-center">
+                <h1 class="craft-font">Simulador Figital <span>Geografika</span></h1>
+                <p class="tech-font header-hint">Rotar modelo 3D (Mouse/Touch). Click en esferas para simular chip NFC.</p>
+            </div>
+            <div class="header-right">
+                <span class="status-dot"></span>
+                <span class="tech-font header-status">3D ENGINE</span>
+            </div>
+        </header>
+
+        <!-- Right AR Controls -->
+        <div class="ar-controls glass-panel">
+            <div class="ar-controls-header">
+                <h3 class="tech-font">Proyección AR</h3>
+                <span class="badge--outline badge">WebXR</span>
+            </div>
+
+            <div class="ar-toggles">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="arRuta">
+                    <span class="track"></span>
+                    <div class="toggle-label">
+                        Ruta Excursión
+                        <small>Dato Vectorial</small>
+                    </div>
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="arRisk">
+                    <span class="track"></span>
+                    <div class="toggle-label">
+                        Mapa Riesgo
+                        <small>Layer Raster</small>
+                    </div>
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="arWater">
+                    <span class="track"></span>
+                    <div class="toggle-label">
+                        Nivel Embalse
+                        <small>IoT Real-time</small>
+                    </div>
+                </label>
+            </div>
+
+            <button id="btnEnterAR" class="btn-primary ar-btn">
+                <span class="ar-btn-icon">◉</span> ACTIVAR MODO AR
+            </button>
+        </div>
+
+        <!-- NFC Popup -->
+        <div id="nfc-popup" class="glass-panel--glow nfc-popup">
+            <button id="btnCloseNFC" class="nfc-close">×</button>
+            <div class="nfc-badge">
+                <span class="status-dot"></span>
+                <span class="tech-font">NFC DETECTADO</span>
+            </div>
+            <h2 id="nfc-title" class="craft-font">Cargando...</h2>
+            <p id="nfc-desc" class="tech-font"></p>
+
+            <div class="data-stream" id="nfc-sensor-data">
+                <div class="telemetry-header">
+                    <span class="status-dot"></span>
+                    <span class="tech-font">LIVE TELEMETRY</span>
+                </div>
+                <div id="sensorVal" class="tech-font sensor-value">--</div>
+            </div>
+
+            <button class="btn-primary nfc-project-btn" onclick="alert('Demo: Activando proyección luminosa sobre la maqueta...')">
+                PROYECTAR EN MAQUETA
+            </button>
+        </div>
+
+        <!-- Bottom Info Strip -->
+        <div class="bottom-strip glass-panel">
+            <div class="strip-item">
+                <span class="strip-label">Modelo</span>
+                <span class="strip-value">Torres del Paine — Volcán Villarrica</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-label">Material</span>
+                <span class="strip-value">Pino CNC 40x60cm</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-label">NFC Tags</span>
+                <span class="strip-value highlight">2 Activos</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script type="module" src="js/ventana/figital_ui.js"></script>
+
+</body>
+</html>

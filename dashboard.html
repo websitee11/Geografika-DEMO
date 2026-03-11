@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSpatial Dashboard | Geografika</title>
+    <meta name="description" content="Capa de inteligencia analítica geoespacial para MOP, DGA y Minería.">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- MapLibre GL JS -->
+    <link href="https://unpkg.com/maplibre-gl@4.1.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@4.1.2/dist/maplibre-gl.js"></script>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Header / Topbar -->
+    <header class="topbar">
+        <div class="brand">
+            <a href="index.html" style="color:white; text-decoration:none;">
+                GEO<span style="color: var(--accent-teal)">GRAFIKA</span>
+                <span class="badge">PRO</span>
+            </a>
+        </div>
+        <div class="project-selector">
+            <div class="select-wrapper">
+                <select id="projectSelect" class="tech-font">
+                    <option value="torres_paine">Torres del Paine (Turismo)</option>
+                    <option value="minera_norte">Pit Norte Vetas (Minería)</option>
+                    <option value="cuenca_maipo">Cuenca del Maipo (MOP/DGA)</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn-ghost" id="btnExport">
+                <span class="btn-icon">📄</span> Exportar PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="dashboard-layout">
+
+        <!-- Left Panel: GeoIA Agent -->
+        <aside class="sidebar-left glass-panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h3 class="tech-font">GeoIA Agent</h3>
+                    <span class="agent-status tech-font">Online</span>
+                </div>
+                <span class="status-dot"></span>
+            </div>
+
+            <div class="agent-memory" id="chatHistory">
+                <div class="msg bot">
+                    <div class="msg-avatar">🤖</div>
+                    <div class="msg-content">
+                        <p>Hola. He cargado el modelo digital de <strong id="lblActiveProject">Torres del Paine</strong>. ¿Qué análisis territorial necesita realizar hoy para esta maqueta?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agent-input">
+                <input type="text" id="chatInput" class="tech-font" placeholder="Pregunta sobre inclinación, CNC, riesgo...">
+                <button id="chatSubmit" class="btn-primary" style="padding: 0 1.2rem; font-size: 1.2rem;">↵</button>
+            </div>
+        </aside>
+
+        <!-- Center: 3D Map View -->
+        <section class="map-container">
+            <div id="map"></div>
+
+            <!-- Map gradient overlay -->
+            <div class="map-vignette"></div>
+
+            <!-- Floating Layer Controls -->
+            <div class="map-controls glass-panel">
+                <h4 class="tech-font">Capas Activas</h4>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="layerCurvas" checked>
+                    <span class="track"></span>
+                    Curvas de Nivel CNC
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="layerRiesgo">
+                    <span class="track"></span>
+                    Análisis Zonas Críticas
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="layerHidro">
+                    <span class="track"></span>
+                    Cauces DGA
+                </label>
+            </div>
+
+            <!-- Map Coordinates -->
+            <div class="map-coords tech-font" id="mapCoords">-51.0000° S, -73.0000° W</div>
+        </section>
+
+        <!-- Right Panel: Metrics & CNC Params -->
+        <aside class="sidebar-right glass-panel">
+            <div class="panel-section-header">
+                <h2 class="craft-font">Métricas</h2>
+                <span class="badge--outline badge">LIVE</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">⛰️</div>
+                    <div class="metric-data">
+                        <div class="val" id="valElev" data-target="2800">0</div>
+                        <div class="lbl">Elevación Máx (m)</div>
+                    </div>
+                    <div class="metric-trend up">↑ 12%</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">📐</div>
+                    <div class="metric-data">
+                        <div class="val" id="valSlope" data-target="32">0</div>
+                        <div class="lbl">Pendiente Prom (°)</div>
+                    </div>
+                    <div class="metric-trend neutral">— Estable</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">💧</div>
+                    <div class="metric-data">
+                        <div class="val" id="valCaudal" data-target="15">0</div>
+                        <div class="lbl">Caudal DGA (m³/s)</div>
+                    </div>
+                    <div class="metric-trend down">↓ 3%</div>
+                </div>
+            </div>
+
+            <div class="cnc-section">
+                <h3 class="tech-font cnc-title">
+                    <span class="cnc-dot"></span>
+                    Configuración CNC
+                </h3>
+
+                <div class="cnc-card">
+                    <div class="cnc-row">
+                        <span class="cnc-label">Material</span>
+                        <span class="cnc-value">Pino Premium</span>
+                    </div>
+                    <div class="cnc-row">
+                        <span class="cnc-label">Z_Max Estimado</span>
+                        <span class="cnc-value">45.2 mm</span>
+                    </div>
+                    <div class="cnc-row">
+                        <span class="cnc-label">Factor K</span>
+                        <span class="cnc-value highlight">2.5x</span>
+                    </div>
+                    <div class="cnc-row">
+                        <span class="cnc-label">Tiempo Fresado</span>
+                        <span class="cnc-value warning">14 hrs</span>
+                    </div>
+                    <!-- Mini Progress Bar -->
+                    <div class="cnc-progress">
+                        <div class="cnc-progress-label">
+                            <span>Progreso Tallado</span>
+                            <span class="cnc-progress-pct">67%</span>
+                        </div>
+                        <div class="cnc-progress-track">
+                            <div class="cnc-progress-bar" style="--progress: 67%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 1rem;" id="btnROI">
+                Ver ROI Figital
+            </button>
+
+            <!-- ROI Block (animated) -->
+            <div id="roiBlock" class="roi-block">
+                <div class="roi-row">
+                    <span>Inversión Total</span>
+                    <strong>$1.200.000 CLP</strong>
+                </div>
+                <div class="roi-row">
+                    <span>Ahorro Anual Proy</span>
+                    <strong class="teal">$4.500.000 CLP</strong>
+                </div>
+                <div class="roi-value">ROI: 275%</div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script type="module" src="js/ventana/dashboard_ui.js"></script>
+</body>
+</html>
